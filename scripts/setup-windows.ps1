@@ -11,8 +11,9 @@ try {
     & $pythonPath -c 'import sys; sys.exit(not ((3, 11) <= sys.version_info[:2] < (3, 14)))'
     if ($LASTEXITCODE -ne 0) { throw 'La version de Python no es compatible.' }
     $nodeVersion = [version]((& node --version).TrimStart('v'))
-    if (!(($nodeVersion.Major -eq 22 -and $nodeVersion.Minor -ge 12) -or $nodeVersion.Major -ge 24)) {
-        throw 'Instala Node 22.12+ o Node 24 LTS.'
+    $supportedNode = ($nodeVersion.Major -eq 22 -and $nodeVersion -ge [version]'22.22.2') -or ($nodeVersion.Major -eq 24 -and $nodeVersion -ge [version]'24.15.0') -or $nodeVersion.Major -ge 26
+    if (!$supportedNode) {
+        throw 'Instala Node 22.22.2+, 24.15+ LTS o 26+. Las pruebas DOM requieren esos parches.'
     }
     & $pythonPath -m pip --isolated install --index-url https://pypi.org/simple -e './backend[dev]'
     if ($LASTEXITCODE -ne 0) { throw 'Fallo la instalacion del backend.' }

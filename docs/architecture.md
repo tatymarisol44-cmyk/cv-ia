@@ -40,7 +40,7 @@ No se incorporan anticipadamente hasta que exista un caso de uso y pruebas concr
 ## Orden de implantación
 
 1. **S0:** API `/health`, catálogo, frontend mínimo, pruebas, documentación y CI.
-2. **S1:** fuente única importable, después multifuente y autorización real de acceso.
+2. **S1-A:** identidad, autorización, privacidad y cargas seguras antes de documentos reales; **S1-B:** lectores y revisión multifuente.
 3. **S2:** consolidación humana, editor, persistencia.
 4. **S3:** exportación con verificación de texto extraíble.
 5. **S4–S5:** requisitos de vacantes, evidencia y adaptación con IA.
@@ -48,4 +48,12 @@ No se incorporan anticipadamente hasta que exista un caso de uso y pruebas concr
 
 ## Interfaz y accesibilidad
 
-Atomic Design en `frontend/src/components`, contraste, foco visible, estado de carga/error, soporte móvil y respeto a movimiento reducido. No se cargan fuentes de terceros para preservar privacidad.
+Atomic Design en `frontend/src/components`, contraste, foco visible, carga/error, móvil y movimiento reducido. La demo actual solicita Google Fonts y no declara ausencia de terceros; antes de datos reales, revisar y aprobar recursos externos o alojarlos localmente. El objetivo WCAG 2.2 AA aplica a todos los flujos ofrecidos, con auditoría manual pendiente.
+
+## Contratos de infraestructura y estado real
+
+Ver ampliación de ADR-0001: JobQueue, objetos S3 privados, PostgreSQL/Alembic,
+React/TanStack Query cuando haya datos remotos, OpenTelemetry/OTLP y cuotas
+atómicas. Son decisiones para S1–S7, no servicios desplegados actualmente.
+ADR-0003 define calidad ejecutable; ADR-0004 identidad y puerta de privacidad;
+ADR-0005 presupuestos y manifiestos IA. La API actual solo ofrece lectura.

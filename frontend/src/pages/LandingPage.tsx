@@ -14,8 +14,17 @@ export function LandingPage() {
         document.getElementById('landing-menu-toggle')?.focus();
       }
     }
+    function onNavigation(event: MouseEvent) {
+      if (event.target instanceof Element && event.target.closest('#landing-navigation a')) {
+        setMenuOpen(false);
+      }
+    }
     document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+    document.addEventListener('click', onNavigation);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('click', onNavigation);
+    };
   }, []);
 
   return <>
@@ -24,8 +33,8 @@ export function LandingPage() {
         <a className="skip-link" href="#top">Saltar al contenido</a>
         <a className="brand" href="#top" aria-label="CV IA, inicio">cv<span>ia</span><span className="brand-dot" /></a>
         <nav id="landing-navigation" className={`landing-navigation${menuOpen ? ' is-open' : ''}`} aria-label="Navegación principal">
-          <a href="#plantillas" onClick={() => setMenuOpen(false)}>Plantillas</a>
-          <a href="#contenido" onClick={() => setMenuOpen(false)}>Contenido</a>
+          <a href="#plantillas">Plantillas</a>
+          <a href="#contenido">Contenido</a>
         </nav>
         <a className="btn btn--primary landing-nav__action" href="/studio">Probar plantillas <span aria-hidden="true">↗</span></a>
         <button id="landing-menu-toggle" className="landing-menu" type="button" aria-controls="landing-navigation"

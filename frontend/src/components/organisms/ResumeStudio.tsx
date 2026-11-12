@@ -8,7 +8,7 @@ export function ResumeStudio() {
     template: resumeTemplates.find((item) => item.id === new URLSearchParams(window.location.search).get('template'))?.id ?? 'essential',
     accent: 'ink', density: 'comfortable',
   });
-  const selectedTemplate = resumeTemplates.find((item) => item.id === appearance.template)!;
+  const selectedTemplate = resumeTemplates.find((item) => item.id === appearance.template);
   const colours: readonly { id: ResumeAccent; label: string }[] = [
     { id: 'ink', label: 'Grafito' }, { id: 'forest', label: 'Bosque' }, { id: 'blue', label: 'Azul' },
   ];
@@ -60,7 +60,7 @@ export function ResumeStudio() {
             <p className="studio-help">La importación de documentos y el guardado del perfil todavía están en desarrollo.</p>
           </aside>
           <div className="document-stage" data-visual data-ui="resume-document">
-            <div className="document-stage__bar"><span aria-live="polite">{selectedTemplate.label}</span><span>A4 · 210 × 297 mm</span></div>
+            <div className="document-stage__bar"><span aria-live="polite">{selectedTemplate?.label ?? 'Esencial'}</span><span>A4 · 210 × 297 mm</span></div>
             <div className="print-target"><ResumeDocument resume={demoResume} appearance={appearance} /></div>
           </div>
         </div>

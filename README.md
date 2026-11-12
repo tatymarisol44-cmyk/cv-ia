@@ -4,6 +4,21 @@
 está en `/` y el estudio de plantillas en `/studio`. La revisión visual de la
 landing nueva está en curso; no se considera aprobada.
 
+**Requisitos corregidos:** [SRS 1.2 canónico](docs/SRS_CV_IA.md),
+[Word derivado](docs/SRS_CV_IA_v1.2.docx), [plan actualizado](docs/PLAN_SCRUM.md)
+y [respuesta a la revisión](docs/REVISION_SRS_1.2.md). Las versiones 1.1 se
+conservan como historial. La versión 1.2 sigue pendiente de aprobación humana.
+
+La verificación local y CI incluyen Biome, Ruff, mypy estricto, TypeScript,
+pruebas con umbrales de cobertura y validación de trazabilidad del SRS.
+
+Para regenerar el Word (no editarlo como segunda fuente):
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -e './backend[docs]'
+.\.venv\Scripts\python.exe scripts/export_srs_docx.py
+```
+
 > Estado: **base técnica en desarrollo**. Incluye API ejecutable, interfaz React y tres plantillas de CV con datos sintéticos. **Todavía no admite cargar ni modificar CV reales**; esas capacidades pertenecen a Sprints 1–3. No es un producto de contratación listo para producción.
 
 **Diseño con Taste:** abre la sección Plantillas para comparar Esencial, Editorial y Técnico, elegir color y espaciado e imprimir el CV ficticio desde el navegador. [Sistema de diseño](docs/DESIGN_SYSTEM.md). Esta demostración no sustituye la importación ni el servicio de exportación previstos en el SRS.
@@ -16,9 +31,9 @@ Una aplicación para importar datos profesionales desde PDF, Word `.docx` y fuen
 
 ## Requisitos para Windows + VS Code
 
-- Visual Studio Code con extensiones **Python**, **Pylance**, **ESLint** (opcional) y **Prettier** (opcional).
+- Visual Studio Code con extensiones **Python**, **Pylance**, **Ruff** y **Biome** recomendadas.
 - Python **3.11–3.13**; `py -3.11` en los ejemplos (cambia a `py -3.13` si es tu instalación).
-- Node.js **22.12+** o **24 LTS**, con npm.
+- Node.js **22.22.2+**, **24.15+ LTS** o **26+**, con npm (requisito de las pruebas DOM).
 - Git.
 
 ### Inicio con un solo comando por paso (Windows)
@@ -73,7 +88,11 @@ En VS Code también puedes ejecutar `Terminal → Run Task → API: iniciar Fast
 
 Abrir [http://127.0.0.1:5173](http://127.0.0.1:5173). La portada consulta `/health` y el catálogo de fuentes al backend. Debe indicar **API conectada** si ambos procesos funcionan.
 
-**Verificación local, 11-11-2026:** archivo `package-lock.json` generado; tipos, 3 pruebas frontend y compilación aprobados. Vite 7.3.8 y Vitest 4.1.12; npm reportó 0 vulnerabilidades en la consulta. CI usa `npm ci`; su ejecución en GitHub sigue pendiente.
+**Verificación local, 11-11-2026:** 17 pruebas backend y 20 frontend aprobadas;
+Biome, Ruff, mypy estricto, tipos y compilación correctos. Backend: 100 % de
+cobertura combinada; frontend: 100 % de líneas y 91,11 % de ramas sobre el código
+actual. Vite 7.3.8 y Vitest 4.1.12; npm reportó 0 vulnerabilidades al instalar las
+herramientas. CI usa `npm ci` y aplica los umbrales de ADR-0003.
 
 ### 3. Ejecutar pruebas
 
@@ -120,8 +139,8 @@ cv-ia/
 │       ├── services/              # API client
 │       └── types/                 # Contratos tipados
 ├── docs/
-│   ├── SRS_CV_IA_v1.1.md
-│   ├── PLAN_SCRUM_v1.1.md
+│   ├── SRS_CV_IA.md                   # Canónico 1.2; 1.1 conservado
+│   ├── PLAN_SCRUM.md                  # Plan 1.2; 1.1 conservado
 │   ├── architecture.md
 │   ├── risks.md
 │   └── adr/
@@ -141,8 +160,8 @@ cv-ia/
 
 ## Arquitectura y trabajo
 
-- SRS: [docs/SRS_CV_IA_v1.1.md](docs/SRS_CV_IA_v1.1.md)
-- Plan Scrum: [docs/PLAN_SCRUM_v1.1.md](docs/PLAN_SCRUM_v1.1.md)
+- SRS: [docs/SRS_CV_IA.md](docs/SRS_CV_IA.md)
+- Plan Scrum: [docs/PLAN_SCRUM.md](docs/PLAN_SCRUM.md)
 - Diseño modular: [docs/architecture.md](docs/architecture.md)
 - Decisiones ADR: [docs/adr/](docs/adr/)
 - Riesgos: [docs/risks.md](docs/risks.md)
@@ -167,11 +186,13 @@ git add .
 git commit -m "chore: inicializar proyecto CV IA Sprint 0"
 ```
 
-Crea un repositorio privado en GitHub si deseas publicarlo allí; conecta el remoto desde VS Code y revisa que no se incluyan datos personales. **El proyecto no se ha subido ni desplegado automáticamente.**
+El repositorio privado es [tatymarisol44-cmyk/cv-ia](https://github.com/tatymarisol44-cmyk/cv-ia).
+Los comandos de inicialización anteriores son referencia para un proyecto nuevo;
+no es necesario repetirlos en un clon. Guardar el código no autoriza un despliegue público.
 
 ## Pendientes para cerrar Sprint 0 en tu PC
 
 1. Revisar visualmente el frontend conectado con FastAPI (humo HTTP aprobado).
-2. Revisar y registrar archivos del repositorio Git local, inicializado dentro de `cv-ia`.
-3. Crear un remoto privado y ejecutar GitHub Actions.
+2. Revisar y registrar cambios del repositorio local.
+3. Verificar el resultado de GitHub Actions del commit correspondiente.
 4. Revisar Sprint 0 y sus decisiones pendientes. El backlog siguiente está en `docs/VERIFICACION_Y_BACKLOG.md`.

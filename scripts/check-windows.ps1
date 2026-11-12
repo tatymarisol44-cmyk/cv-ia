@@ -7,11 +7,15 @@ Push-Location $projectRoot
 try {
     & $pythonPath -m pip check
     if ($LASTEXITCODE -ne 0) { throw 'Dependencias Python incompatibles.' }
-    & $pythonPath -m ruff check backend/src backend/tests
+    & $pythonPath -m ruff check --config backend/pyproject.toml backend/src backend/tests scripts
     if ($LASTEXITCODE -ne 0) { throw 'Fallo Ruff.' }
-    & $pythonPath -m pytest backend/tests -q
+    & $pythonPath -m mypy --config-file backend/pyproject.toml backend/src
+    if ($LASTEXITCODE -ne 0) { throw 'Fallo mypy estricto.' }
+    & $pythonPath scripts/check_srs.py
+    if ($LASTEXITCODE -ne 0) { throw 'Fallo la validacion del SRS.' }
+    & $pythonPath -m pytest backend/tests -q --cov=cvia --cov-branch --cov-config=backend/pyproject.toml --cov-fail-under=85 --cov-report=term-missing
     if ($LASTEXITCODE -ne 0) { throw 'Fallaron las pruebas del backend.' }
-    foreach ($taskName in @('check', 'test', 'build')) {
+    foreach ($taskName in @('lint', 'check', 'test:coverage', 'build')) {
         & npm.cmd --prefix frontend run $taskName
         if ($LASTEXITCODE -ne 0) { throw "Fallo frontend: $taskName" }
     }

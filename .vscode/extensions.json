@@ -2,8 +2,8 @@
   "recommendations": [
     "ms-python.python",
     "ms-python.vscode-pylance",
-    "dbaeumer.vscode-eslint",
-    "esbenp.prettier-vscode",
+    "biomejs.biome",
+    "charliermarsh.ruff",
     "eamodio.gitlens"
   ]
 }

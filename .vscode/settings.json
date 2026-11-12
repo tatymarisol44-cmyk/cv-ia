@@ -4,7 +4,7 @@
   "python.testing.pytestArgs": ["backend/tests"],
   "files.exclude": { "**/__pycache__": true, "**/.pytest_cache": true },
   "editor.formatOnSave": true,
-  "[python]": { "editor.defaultFormatter": "ms-python.python" },
-  "[typescript]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
-  "[typescriptreact]": { "editor.defaultFormatter": "esbenp.prettier-vscode" }
+  "[python]": { "editor.defaultFormatter": "charliermarsh.ruff" },
+  "[typescript]": { "editor.formatOnSave": false },
+  "[typescriptreact]": { "editor.formatOnSave": false }
 }

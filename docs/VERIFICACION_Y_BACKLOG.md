@@ -1,5 +1,10 @@
 # Verificación de requisitos y siguiente incremento
 
+**Registro anterior a la revisión SRS 1.2.** Consultar `REVISION_SRS_1.2.md`,
+`SRS_CV_IA.md`, `PLAN_SCRUM.md` y `REGISTRO_GOBIERNO.md` para prioridades,
+controles de calidad y decisiones actuales. No usar las cifras históricas de
+esta revisión como resultados de la versión actual.
+
 Fecha: 11 de noviembre de 2026. Alcance de esta revisión: preparación local y
 fundación técnica; no constituye aprobación funcional del SRS ni de un sprint.
 

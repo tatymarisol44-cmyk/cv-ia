@@ -4,8 +4,11 @@ Punto de trabajo guardado: 11 de noviembre de 2026.
 
 Repositorio privado: https://github.com/tatymarisol44-cmyk/cv-ia
 
-Verificación del punto guardado: 17 pruebas backend y 8 frontend aprobadas;
-Ruff, dependencias Python, tipos y compilación correctos. La revisión visual
+Revisión SRS 1.2: empezar por `docs/REVISION_SRS_1.2.md`, `docs/SRS_CV_IA.md`
+y `docs/REGISTRO_GOBIERNO.md`. Versiones 1.1 preservadas; aprobación humana pendiente.
+
+Verificación actual: 17 pruebas backend y 20 frontend aprobadas;
+Biome, Ruff, mypy estricto, tipos, cobertura y validador SRS incorporados. La revisión visual
 de la landing nueva sigue pendiente de completar.
 
 ## Qué hay implementado
@@ -26,7 +29,7 @@ de diseño con el MVP documental completo del SRS.
 
 ## Arrancar después de clonar
 
-Requisitos: Python 3.11 y Node 22.12+ o 24 LTS.
+Requisitos: Python 3.11 y Node 22.22.2+, 24.15+ LTS o 26+ (pruebas DOM).
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup-windows.ps1
@@ -65,8 +68,9 @@ node C:/Users/momoy/.codex/skills/taste-skill/scripts/consistency.mjs frontend/d
 ```
 
 Después de la revisión visual, seguir el backlog funcional y las decisiones
-pendientes de autenticación, límites y retención en
-`docs/VERIFICACION_Y_BACKLOG.md`. Las fechas del plan son orientativas.
+pendientes de identidad, responsable, jurisdicción, límites y retención en
+`docs/REGISTRO_GOBIERNO.md` y el plan `docs/PLAN_SCRUM.md`. Deben resolverse
+antes de tratar datos reales. Las fechas originales no son un compromiso.
 
 ## Mensaje para retomar con el agente
 

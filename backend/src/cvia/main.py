@@ -5,6 +5,8 @@ import uuid
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from starlette.middleware.base import RequestResponseEndpoint
+from starlette.responses import Response
 
 from cvia.config import get_settings
 from cvia.interfaces.http.routes import router
@@ -30,7 +32,9 @@ def create_app() -> FastAPI:
     )
 
     @app.middleware("http")
-    async def request_id_middleware(request: Request, call_next):
+    async def request_id_middleware(
+        request: Request, call_next: RequestResponseEndpoint
+    ) -> Response:
         """ID de correlación sin loguear contenido ni detalles privados."""
         candidate = request.headers.get("x-request-id", "")
         request_id = candidate if _VALID_REQUEST_ID.fullmatch(candidate) else uuid.uuid4().hex
