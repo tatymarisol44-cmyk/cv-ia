@@ -1,6 +1,7 @@
 import type { CapabilitiesResponse, HealthResponse } from '../types/api';
 
-const BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000').replace(/\/$/, '');
+const configuredBaseUrl = import.meta.env.VITE_API_BASE_URL?.trim();
+const BASE_URL = configuredBaseUrl ? configuredBaseUrl.replace(/\/$/, '') : '';
 
 async function getJson<T>(path: string, signal?: AbortSignal): Promise<T> {
   const response = await fetch(`${BASE_URL}${path}`, {
