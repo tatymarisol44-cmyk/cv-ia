@@ -1,0 +1,10 @@
+{
+  "fixture_notice": "DATOS TOTALMENTE FICTICIOS — NO IDENTIFICAN A UNA PERSONA REAL",
+  "candidate": {"full_name": "Persona Ejemplo", "city": "Ciudad de prueba"},
+  "work_experience": [
+    {"company": "Empresa Inventada S.A.", "role": "Analista de datos", "start": "2023-02", "end": "2025-06", "summary": "Elaboré informes periódicos y analicé registros para apoyar decisiones de gestión."}
+  ],
+  "skills": ["SQL", "Excel"],
+  "linkedin_url": null,
+  "confirmed": false
+}

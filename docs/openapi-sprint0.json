@@ -1,0 +1,150 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "CV IA API",
+    "description": "API de desarrollo — Sprint 0. No contiene CV reales.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "operaciones"
+        ],
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/meta/import-capabilities": {
+      "get": {
+        "tags": [
+          "importación"
+        ],
+        "summary": "Import Capabilities",
+        "operationId": "import_capabilities_api_v1_meta_import_capabilities_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CapabilitiesResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CapabilitiesResponse": {
+        "properties": {
+          "capabilities": {
+            "items": {
+              "$ref": "#/components/schemas/CapabilityResponse"
+            },
+            "type": "array",
+            "title": "Capabilities"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "capabilities",
+          "note"
+        ],
+        "title": "CapabilitiesResponse"
+      },
+      "CapabilityResponse": {
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/SourceKind"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "status": {
+            "$ref": "#/components/schemas/CapabilityStatus"
+          },
+          "sprint": {
+            "type": "integer",
+            "title": "Sprint"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "title",
+          "description",
+          "status",
+          "sprint"
+        ],
+        "title": "CapabilityResponse"
+      },
+      "CapabilityStatus": {
+        "type": "string",
+        "enum": [
+          "planned",
+          "limited",
+          "available"
+        ],
+        "title": "CapabilityStatus"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "service": {
+            "type": "string",
+            "title": "Service"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "service",
+          "version"
+        ],
+        "title": "HealthResponse"
+      },
+      "SourceKind": {
+        "type": "string",
+        "enum": [
+          "pdf",
+          "word_docx",
+          "linkedin_url",
+          "linkedin_export"
+        ],
+        "title": "SourceKind"
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "check": "container-edges",
+    "target": "div#root",
+    "reason": "React mounts into its required root div. The visible header, main and footer share the same content edges; the mount node is not an extra page section."
+  },
+  {
+    "check": "hole",
+    "target": "article.resume-document.resume-document--essential",
+    "reason": "This is the A4 document preview, not a feature card. The supplied synthetic CV contains one experience and two skills; its remaining paper stays blank rather than inventing candidate facts."
+  },
+  {
+    "check": "card-visual",
+    "target": "fieldset.template-options",
+    "reason": "These are labelled native radio controls for three typographic choices. The Aa specimens intentionally demonstrate the real font families instead of decorative images inside a form."
+  },
+  {
+    "check": "no-visual",
+    "target": "section#fuentes",
+    "reason": "The source catalogue uses the real PDF, DOCX and LinkedIn icons downloaded by the skill. It documents planned formats and must not imply an existing upload or extraction UI."
+  }
+]
