@@ -1,21 +1,51 @@
-REVISIÓN EN CURSO — landing nueva, punto de trabajo para continuar.
+REVISIÓN COMPLETADA — landing de CV IA con Taste 2.5.1.
 
-## Estado actual — 11 de noviembre de 2026
+## Resultado actual — 12 de noviembre de 2026
 
-La usuaria pidió guardar todo el proyecto en GitHub para continuar después.
-La landing nueva usa split, blanco/azul y Geist; el estudio de CV se separó en
-`/studio`. El inventario, las tres direcciones y la fotografía CC0 están en
-`LANDING_BRIEF.md`. Los pasos de continuación están en `../CONTINUAR.md`.
+Se revisó la landing split blanco/azul, conservando el estudio en `/studio`,
+los datos sintéticos y las capacidades reales del producto. El inventario, las
+tres direcciones consideradas y la elección están en `LANDING_BRIEF.md`.
 
-Tipos, las 8 pruebas frontend y build pasaron durante la implementación.
-La nueva inspección a 1440, 768 y 390 no tiene informe final: dejó capturas
-parciales de escritorio y una advertencia por el uso de `../` en la ruta del
-perfil de Chrome. No se declara `PASS`, ni se afirma que se revisaron los tres
-tamaños. Reanudar con un perfil dentro del proyecto y revisar los resultados.
+**Gate Taste: PASS, ronda 3/3, cero fallos abiertos.** El checker crudo
+`consistency.mjs` registra dos reglas como FAIL, que el gate acepta mediante
+excepciones justificadas: `container-edges` por el `div#root` requerido por
+React, y `off-grid` porque la vista de cierre coincide con la columna k=6 y el
+checker la compara además con el centro del viewport. No se editaron ni
+desactivaron las reglas. Las justificaciones están en `.taste-skill/waivers.json`.
 
-La versión instalada es Taste 2.5.1. Se verificó que el repositorio de la skill
-expone `copy-lint.mjs` y `consistency.mjs`; los nombres `lint.mjs` e `inspect.mjs`
-del ejemplo de solicitud no existen en esta versión.
+La inspección cubrió 1440×900, 768×1024, 390×844, anchos de 1280, 1152, 1024 y
+896 px y desbordamiento a 320×640. No hubo errores del navegador. La ejecución
+cruda final cuenta 5 FAIL (las dos reglas anteriores repetidas entre
+resoluciones) y 14 WARN; tras consolidar y aplicar las dos excepciones, el gate
+reporta 12 avisos no bloqueantes y ningún FAIL abierto. Las capturas y el JSON
+están en `.taste-skill/shots/landing-final`.
+
+`copy-lint.mjs` sobre `rendered.html`: 0 FAIL, 1 WARN de cadencia de frases
+(21 frases; media 7,7 palabras). `npm.cmd --prefix frontend run build`,
+`npm.cmd --prefix frontend test` (20 pruebas) y
+`npm.cmd --prefix frontend run lint` pasaron.
+
+La versión de la skill es Taste 2.5.1: sus comprobadores son
+`copy-lint.mjs` y `consistency.mjs`; `lint.mjs` e `inspect.mjs` no están
+disponibles en esta versión.
+
+### Avisos conservados
+
+Los 12 avisos del gate cubren: entrada de scroll y animación ligada al scroll
+del título; nombres de encabezados y tarjetas no reconocidos por el léxico del
+checker; etiqueta de CTA; confirmación de fotografía de biblioteca; etiqueta
+de navegación; carga de fuentes (falso positivo: fuentes locales en la build);
+`og:image` pendiente; CTA largo sin acción en móvil; repetición del CTA en la
+primera pantalla; y ritmo de copy. Se conservan para revisión editorial y
+decisiones de publicación, no se presentan como fallos corregidos.
+
+El gate alcanzó el límite de tres rondas. No se harán más cambios visuales en
+esta revisión; cualquier iteración adicional requiere una nueva solicitud.
+
+La inspección es evidencia local de presentación, no aprobación del SRS ni
+autorización para procesar CV reales o publicar la aplicación. La revisión
+manual de teclado/diálogo de impresión, lector de pantalla y PDF A4 sigue
+pendiente.
 
 ## Registro anterior — no corresponde a la landing nueva
 

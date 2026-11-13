@@ -99,14 +99,19 @@ export function LandingPage() {
     <footer className="closing landing-footer" id="proyecto">
       <div className="wrap">
         <div className="landing-close">
-          <h2>Elige el diseño de tu CV.</h2>
-          <p>Esencial, Editorial o Técnico. Compara el mismo perfil en las tres plantillas y ajusta su presentación.</p>
-          <a className="btn btn--primary" href="/studio">Probar plantillas <span aria-hidden="true">↗</span></a>
+          <div className="landing-close__copy">
+            <h2>Elige el diseño de tu CV.</h2>
+            <p>Esencial, Editorial o Técnico. Compara el mismo perfil en las tres plantillas y ajusta su presentación.</p>
+            <a className="btn btn--primary" href="/studio">Probar plantillas <span aria-hidden="true">↗</span></a>
+          </div>
+          <div className="landing-close__preview" data-ui="cv-closing-preview">
+            <ResumeDocument resume={demoResume} appearance={{ template: 'essential', accent: 'blue', density: 'compact' }} />
+          </div>
         </div>
         <div className="landing-directory">
           <div><a className="brand" href="#top">cv<span>ia</span><span className="brand-dot" /></a><p>Currículums con inteligencia artificial.<br />Proyecto en desarrollo · 2026.</p></div>
           <nav aria-label="Enlaces del pie"><a href="#plantillas">Plantillas</a><a href="#contenido">Contenido</a><a href="/studio">Estudio de CV</a></nav>
-          <div className="landing-credits"><a href="https://commons.wikimedia.org/wiki/File:Tabel_day_1_(Unsplash).jpg" target="_blank" rel="noreferrer">Fotografía vía Wikimedia Commons</a><p>Jan Kahánek · CC0</p><p>Diseñado con Taste Skill.</p></div>
+          <div className="landing-credits"><a href="https://commons.wikimedia.org/wiki/File:Tabel_day_1_(Unsplash).jpg" target="_blank" rel="noreferrer">Fotografía vía Wikimedia Commons</a><a href="/licenses/OFL-Geist.txt">Licencias tipográficas</a><p>Jan Kahánek · CC0</p><p>Diseñado con Taste Skill.</p></div>
         </div>
       </div>
     </footer>

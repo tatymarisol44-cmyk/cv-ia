@@ -18,5 +18,10 @@
     "check": "no-visual",
     "target": "section#fuentes",
     "reason": "The source catalogue uses the real PDF, DOCX and LinkedIn icons downloaded by the skill. It documents planned formats and must not imply an existing upload or extraction UI."
+  },
+  {
+    "check": "off-grid",
+    "target": "landing-close__preview",
+    "reason": "The preview sits on the k=6 column line x=732, which split-pair validates; off-grid instead compares against the viewport centre x=720."
   }
 ]
