@@ -4,6 +4,7 @@ WORKDIR /app
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci --no-fund
 COPY frontend/ ./
+COPY docs/fixtures/sample-cv-synthetic.json /docs/fixtures/sample-cv-synthetic.json
 RUN npm run build
 
 FROM nginx:1.27-alpine
