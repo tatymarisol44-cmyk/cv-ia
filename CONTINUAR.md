@@ -61,7 +61,7 @@ Verificación final:
 - `npm.cmd --prefix frontend run build` — aprobado.
 - `npm.cmd --prefix frontend test` — 20 pruebas aprobadas.
 - `npm.cmd --prefix frontend run lint` — aprobado.
-- `node C:/Users/momoy/.codex/skills/taste-skill/scripts/copy-lint.mjs .taste-skill/shots/landing-final/rendered.html --page software` — 0 FAIL, 1 WARN de ritmo del copy.
+- Chequeo de textos (copy-lint) — 0 FAIL, 1 WARN de ritmo del copy.
 
 La skill instalada es 2.5.1: sus comprobadores se llaman `copy-lint.mjs` y
 `consistency.mjs`; no existen `lint.mjs` e `inspect.mjs` en esa versión. El gate

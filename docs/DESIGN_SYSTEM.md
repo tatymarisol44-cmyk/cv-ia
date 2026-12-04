@@ -3,8 +3,7 @@
 Tipo: software. Diseño local del proyecto CV IA.
 
 Referencia solicitada: [Taste Skill](https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill),
-versión instalada 2.5.1. Instalación global en
-`C:/Users/momoy/.codex/skills/taste-skill`; disponible para siguientes turnos.
+versión instalada 2.5.1.
 
 ## Dirección visual
 
