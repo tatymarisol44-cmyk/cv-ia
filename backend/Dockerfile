@@ -9,7 +9,7 @@ WORKDIR /app
 COPY backend/pyproject.toml ./pyproject.toml
 COPY backend/src ./src
 
-RUN python -m pip install --upgrade pip && python -m pip install . && \
+RUN python -m pip install --upgrade pip setuptools && python -m pip install . && \
     useradd --create-home --uid 10001 appuser
 
 USER appuser
